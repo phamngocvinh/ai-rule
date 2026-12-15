@@ -1,12 +1,10 @@
 ---
 trigger: model_decision
-description: Bắt buộc đọc khi dùng /plan hoặc tạo/đồng bộ plan (quy ước đặt tên đánh số thứ tự tăng dần plans/<N>_<ten_plan>.md).
+description: Required when using /plan, creating/syncing plan files, or completing a plan's implementation (write plans in English, use incrementing plans/<N>_<plan_name>.md naming, and archive completed plans to plans/done/).
 ---
 
-# Plan Lifecycle & Cleanup
+# Plan Lifecycle
 
-## 1. Tạo Plan khi dùng Mode `/plan`
-- Khi sử dụng mode `/plan`, luôn tạo (hoặc đồng bộ) file planning `.md` vào thư mục `plans/` ở gốc dự án, bên cạnh artifact nếu hệ thống yêu cầu.
-- **Quy ước đặt tên tăng dần:** Mọi file plan mới tạo phải được gắn số thứ tự tăng dần ở đầu tên file theo định dạng `plans/<N>_<ten_plan>.md` (ví dụ: `1_aaa.md`, `2_bbb.md`).
-  - Trước khi tạo file mới, kiểm tra các file hiện có trong `plans/`, lấy số thứ tự lớn nhất hiện tại (ở tiền tố `<số>_*.md`) cộng thêm `1` (`max + 1`). Nếu chưa có file nào được đánh số thì bắt đầu từ `1`.
-  - Nếu chỉ cập nhật/đồng bộ một plan đã tồn tại, giữ nguyên tên và số thứ tự hiện có của file đó.
+- **Location & Language:** In `/plan` mode, always create/sync a `.md` plan in root `plans/` (alongside any required artifact). Write all plan content in **English** for optimal AI comprehension.
+- **Incrementing Naming:** Name new plans `plans/<N>_<plan_name>.md` (e.g., `1_auth_flow.md`). Check existing `<N>_*.md` files across both `plans/` and `plans/done/` and use `max(N) + 1` (start at `1` if none exist). Keep existing filenames/numbers when updating an existing plan.
+- **Archive on Completion:** Immediately after completing the full implementation of a plan, mark any remaining task statuses/checkboxes inside the plan file as completed (if present) and move it to `plans/done/<N>_<plan_name>.md` (creating `plans/done/` if it does not exist).

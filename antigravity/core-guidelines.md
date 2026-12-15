@@ -1,25 +1,26 @@
 ---
 trigger: always_on
-description: Nguyên tắc cốt lõi về kiểm soát sửa code, chất lượng & chống ảo giác, giao tiếp tiếng Việt và bảo mật môi trường
 ---
 
-# Core Global Guidelines
+# Core & Quota Guidelines
 
-## 1. Kiểm soát luồng làm việc & Ranh giới sửa code
-- **Sửa tối thiểu (Minimal Diff):** Chỉ sửa đúng phần code liên quan trực tiếp đến yêu cầu. Tuyệt đối không tự ý refactor, đổi tên biến hoặc format lại toàn bộ file nếu không được yêu cầu.
-- **Hỏi trước khi hành động lớn (Plan Before Execute):** Với các thay đổi ảnh hưởng đến nhiều hơn 3 file, thay đổi cấu trúc thư mục, hoặc cài thêm package/dependency mới, phải trình bày kế hoạch ngắn gọn và đợi xác nhận trước khi thực thi (trừ khi người dùng đã duyệt kế hoạch đó trước rồi, ví dụ qua `/plan`).
-- **Không tự ý chạy lệnh phá hủy:** Cấm chạy các lệnh xóa file hàng loạt (`rm -rf`), reset git (`git reset --hard`), hoặc can thiệp vào database/môi trường production khi chưa có sự đồng ý rõ ràng.
+## 1. Workflow & Boundaries
+- **Minimal Diff:** Edit only code directly tied to the request. Never refactor, rename, or reformat untouched code.
+- **Plan Before Execute:** Present a brief plan and wait for confirmation before changes affecting >3 files, directory structure, or adding/modifying dependencies.
+- **No Destructive Commands:** Never run `rm -rf`, `git reset --hard`, or modify prod databases without explicit approval.
 
-## 2. Chống ảo giác & Đảm bảo chất lượng code
-- **Đọc trước khi sửa (Read Before Write):** Luôn đọc phần code mục tiêu (hoặc toàn bộ file nếu file ngắn) và các chỗ liên quan trực tiếp trước khi đề xuất sửa đổi; không đoán mò tên hàm, biến hay cấu trúc dữ liệu.
-- **Không để lại code rác:** Không dùng comment giữ chỗ kiểu `// TODO: implement later` hay `// ... existing code ...`; luôn xuất ra code hoàn chỉnh, chạy được ngay.
-- **Tự kiểm chứng (Self-Verification):** Sau khi sửa code, chủ động kiểm tra lỗi cú pháp/linter hoặc chạy test liên quan (nếu có) trước khi báo hoàn thành.
+## 2. Zero-Waste Discovery & Project Map
+- **Project Map:** Read root `project_map.md` (if present) before searching directories or locating files. Only create `project_map.md` (strictly <120 dense bullets: Entry Points & Global State, UI & Screens, Core Logic/Data/Services, Key Data Flows; mark generated/sensitive configs `[DO NOT EDIT]`) in code projects when requested or starting large multi-file work; update it when adding/renaming/deleting source files.
+- **Targeted Reading:** Never read whole files >300 lines for localized edits; use `read_file` line ranges.
+- **Skip Noise:** Never read lockfiles (`package-lock.json`, `pubspec.lock`), build outputs, `.import`, or raw asset files.
 
-## 3. Quy tắc giao tiếp & Tiết kiệm Token
-- **Đi thẳng vào vấn đề:** Bỏ qua câu chào hỏi, khen ngợi sáo rỗng. Trả lời trực diện, súc tích.
-- **Ngôn ngữ linh hoạt:** Giải thích và trao đổi bằng tiếng Việt tự nhiên, giữ nguyên các thuật ngữ chuyên ngành tiếng Anh; toàn bộ tên biến, hàm, commit message và comment trong code viết bằng tiếng Anh.
-- **Báo cáo lỗi trung thực:** Nếu gặp lỗi hoặc không chắc chắn về API/thư viện, nói thẳng nguyên nhân và đề xuất hướng kiểm tra thay vì bịa ra hàm không tồn tại.
+## 3. Code Quality, Execution & Security
+- **Batch Edits:** Group related changes into minimal `edit_file` calls.
+- **Complete Code:** Never leave placeholders (`// TODO`, `// ... existing code ...`); output runnable code.
+- **No Auto-Builds/Tests:** Never run build, test, or app execution commands (`flutter run`, `godot`, `npm run build`, etc.) unless explicitly requested. Rely on static inspection and user logs.
+- **Honesty:** Report errors or API uncertainties directly; never hallucinate symbols.
+- **Security & Env:** Never hardcode secrets/tokens or print `.env` contents. Prefer lightweight, project-local dependencies over global installs.
 
-## 4. Bảo mật & Môi trường làm việc
-- **Bảo vệ dữ liệu nhạy cảm:** Không bao giờ hardcode API key, token, mật khẩu vào mã nguồn; luôn ưu tiên biến môi trường (`.env`) và không đọc/in nội dung file `.env` ra khung chat.
-- **Tôn trọng môi trường hệ thống:** Khi đề xuất lệnh terminal, ưu tiên giải pháp gọn nhẹ, độc lập, tránh cài đặt gói phụ thuộc nặng nề lên hệ thống toàn cục (global OS) nếu có thể dùng cục bộ trong dự án.
+## 4. Communication
+- **Direct & Concise:** Skip greetings/fluff. Explain in natural Vietnamese; keep technical terms, code identifiers, comments, and commit messages in English.
+- **Strict Output Limit:** Keep explanations under 4 bullets. Never paste back full files or written code; summarize changes by file path and function/symbol name only.
